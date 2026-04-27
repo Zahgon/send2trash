@@ -39,13 +39,4 @@ def check_op_result(op_result):
 
 
 def send2trash(paths):
-    paths = preprocess_paths(paths)
-    paths = [path.encode("utf-8") if not isinstance(path, bytes) else path for path in paths]
-    for path in paths:
-        fp = FSRef()
-        opts = kFSPathMakeRefDoNotFollowLeafSymlink
-        op_result = FSPathMakeRefWithOptions(path, opts, byref(fp), None)
-        check_op_result(op_result)
-        opts = kFSFileOperationDefaultOptions
-        op_result = FSMoveObjectToTrashSync(byref(fp), None, opts)
-        check_op_result(op_result)
+    pass
