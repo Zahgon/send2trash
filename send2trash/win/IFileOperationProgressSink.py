@@ -35,11 +35,10 @@ class FileOperationProgressSink(DesignatedWrapPolicy):
         # Can detect cases where to stop via flags and condition below, however the operation
         # does not actual stop, we can resort to raising an exception as that does stop things
         # but that may need some additional considerations before implementing.
-        return 0 if flags & shellcon.TSF_DELETE_RECYCLE_IF_POSSIBLE else 0x80004005  # S_OK, or E_FAIL
+        pass
 
     def PostDeleteItem(self, flags, item, hr_delete, newly_created):
-        if newly_created:
-            self.newItem = newly_created.GetDisplayName(shellcon.SHGDN_FORPARSING)
+        pass
 
 
 def create_sink():
